@@ -3,210 +3,503 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>HomeLab — Decoração para o seu lar</title>
+<title>HOME LAB 3D</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,500;0,600;1,400&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <header>
-  <div class="header-inner">
-    <div class="logo">HomeLab</div>
-    <nav>
-      <ul>
-        <li><a href="#">Início</a></li>
-        <li><a href="#">Produtos</a></li>
-        <li><a href="#">Contato</a></li>
-      </ul>
-    </nav>
-    <div class="header-icons">
-      <span>Buscar</span>
-      <span>Entrar</span>
-      <span class="cart-btn">Carrinho (0)</span>
+  <div class="header-top">
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="O que você está buscando?">
+      <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="11" cy="11" r="8"></circle>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+      </svg>
+    </div>
+    <div class="logo">
+      <span class="logo-main">HOME</span>
+      <span class="logo-sub">LAB 3D</span>
+      <svg class="logo-icon" viewBox="0 0 40 30" fill="none">
+        <path d="M5 25 L5 15 L10 10 L15 15 L15 25" stroke="currentColor" stroke-width="1.5" fill="none"/>
+        <path d="M18 25 L18 12 L23 7 L28 12 L28 25" stroke="currentColor" stroke-width="1.5" fill="none"/>
+        <path d="M31 25 L31 10 L36 5" stroke="currentColor" stroke-width="1.5" fill="none"/>
+      </svg>
+    </div>
+    <div class="header-actions">
+      <a href="#" class="action-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+          <circle cx="12" cy="7" r="4"></circle>
+        </svg>
+        <span>Login / Cadastre-se</span>
+      </a>
+      <button class="action-link cart-toggle" id="cartToggle">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <path d="M16 10a4 4 0 0 1-8 0"></path>
+        </svg>
+        <span>Carrinho (<span id="cartCount">0</span>)</span>
+      </button>
     </div>
   </div>
+  <nav class="main-nav">
+    <a href="#" class="nav-link active">Início</a>
+    <div class="nav-dropdown">
+      <a href="#produtos" class="nav-link">Produtos <svg class="dropdown-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg></a>
+      <div class="dropdown-menu">
+        <a href="#" data-filter="all">Todos os produtos</a>
+        <a href="#" data-filter="decoracao">Decoração</a>
+        <a href="#" data-filter="mesa-posta">Mesa Posta</a>
+        <a href="#" data-filter="vasos">Vasos</a>
+        <a href="#" data-filter="utilidades">Utilidades</a>
+        <a href="#" data-filter="porta-acessorios">Porta Acessórios</a>
+      </div>
+    </div>
+    <a href="#" class="nav-link">Contato</a>
+  </nav>
 </header>
 
-<section class="hero">
-  <div class="hero-text">
-    <span class="eyebrow">Coleção outono 2026</span>
-    <h1>Objetos que dão <em>alma</em> à sua casa</h1>
-    <p>Peças de decoração e organização pensadas para durar — de vasos a itens de mesa posta, feitos para tornar seu dia a dia mais bonito.</p>
-    <a class="hero-cta" href="#">Ver coleção</a>
-  </div>
-  <div class="hero-visual">
-    <div class="shelf-card a" style="background-image:url('https://images.unsplash.com/photo-1616627561950-9f746e330187?q=80&w=800');"></div>
-    <div class="shelf-card b" style="background-image:url('https://images.unsplash.com/photo-1493663284031-b7e3aefcae8e?q=80&w=800');"></div>
-    <div class="shelf-badge">frete grátis acima de R$150</div>
-  </div>
-</section>
-
-<section class="categories">
-  <div class="cat-card" style="background-image:url('https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?q=80&w=800');">
-    <div class="cat-label">Mesa Posta</div>
-  </div>
-  <div class="cat-card" style="background-image:url('https://images.unsplash.com/photo-1602934585418-f588bea4215d?q=80&w=800');">
-    <div class="cat-label">Vasos & Plantas</div>
-  </div>
-  <div class="cat-card" style="background-image:url('https://images.unsplash.com/photo-1584589167171-541ce45f1eea?q=80&w=800');">
-    <div class="cat-label">Utilidades</div>
-  </div>
-</section>
-
-<section class="products">
-  <div class="section-head">
-    <span class="eyebrow">Selecionados pra você</span>
-    <h2>Destaques</h2>
-    <div class="grain-divider"></div>
-  </div>
-  <div class="grid">
-
-    <div class="product-card">
-      <div class="product-img" style="background-image:url('https://images.unsplash.com/photo-1578500494198-246f612d3b3d?q=80&w=600');">
-        <span class="tag">frete grátis</span>
-      </div>
-      <div class="product-info">
-        <h3>Kit 2 Vasos Milano Bege</h3>
-        <div class="price-row"><span class="price">R$ 49,90</span></div>
-        <span class="installment">2x de R$ 24,95 sem juros</span>
+<section class="hero-banner" id="heroBanner">
+  <div class="banner-slides">
+    <div class="banner-slide active" style="background-image: url('https://images.unsplash.com/photo-1616627561950-9f746e330187?q=80&w=1600');">
+      <div class="banner-content">
+        <p class="banner-eyebrow">HOMELAB 3D</p>
+        <!--<div class="banner-divider"><span></span><p>AGORA E</p><span></span></div>
+        <h1 class="banner-title">HOMELAB 3D</h1>-->
+        <p class="banner-subtitle">A beleza que transforma sua casa.</p>
       </div>
     </div>
-
-    <div class="product-card">
-      <div class="product-img" style="background-image:url('https://images.unsplash.com/photo-1526398009410-cae0f9a1e0f5?q=80&w=600');">
-        <span class="tag">novo</span>
-      </div>
-      <div class="product-info">
-        <h3>Vaso Luna Branco</h3>
-        <div class="price-row"><span class="price">R$ 30,00</span></div>
-        <span class="installment">2x de R$ 15,00 sem juros</span>
+    <div class="banner-slide" style="background-image: url('https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?q=80&w=1600');">
+      <div class="banner-content">
+        <p class="banner-eyebrow">Colecao 2026</p>
+        <div class="banner-divider"><span></span><p>NOVIDADE</p><span></span></div>
+        <h1 class="banner-title">########</h1>
+        <p class="banner-subtitle">Elegancia em cada detalhe</p>
       </div>
     </div>
-
-    <div class="product-card">
-      <div class="product-img" style="background-image:url('https://images.unsplash.com/photo-1616464131842-b76ab4f24763?q=80&w=600');">
-        <span class="tag">frete grátis</span>
-      </div>
-      <div class="product-info">
-        <h3>Descanso de Copo Canelado</h3>
-        <div class="price-row"><span class="price">R$ 35,00</span></div>
-        <span class="installment">2x de R$ 17,50 sem juros</span>
+    <div class="banner-slide" style="background-image: url('https://images.unsplash.com/photo-1602934585418-f588bea4215d?q=80&w=1600');">
+      <div class="banner-content">
+        <p class="banner-eyebrow">Lancamento Exclusivo</p>
+        <div class="banner-divider"><span></span><p>EDICAO LIMITADA</p><span></span></div>
+        <h1 class="banner-title">Vasos e Plantas</h1>
+        <p class="banner-subtitle">Natureza e design em perfeita harmonia.</p>
       </div>
     </div>
-
-    <div class="product-card">
-      <div class="product-img" style="background-image:url('https://images.unsplash.com/photo-1584589167171-541ce45f1eea?q=80&w=600');">
-      </div>
-      <div class="product-info">
-        <h3>Porta-Guardanapos Arco</h3>
-        <div class="price-row"><span class="price">R$ 19,90</span></div>
-        <span class="installment">2x de R$ 9,95 sem juros</span>
-      </div>
-    </div>
-
+  </div>
+  <div class="banner-dots">
+    <button class="dot active" data-slide="0"></button>
+    <button class="dot" data-slide="1"></button>
+    <button class="dot" data-slide="2"></button>
   </div>
 </section>
 
-<section class="products">
-  <div class="section-head">
-    <span class="eyebrow">Acabaram de chegar</span>
-    <h2>Lançamentos</h2>
-    <div class="grain-divider"></div>
-  </div>
-  <div class="grid">
-
-    <div class="product-card">
-      <div class="product-img" style="background-image:url('https://images.unsplash.com/photo-1615873968403-89e068629265?q=80&w=600');">
-        <span class="tag">novo</span>
+<section class="products-section" id="produtos">
+  <div class="products-layout">
+    <aside class="filters-sidebar">
+      <div class="filter-group">
+        <h4 class="filter-title">Categorias</h4>
+        <ul class="filter-list">
+          <li><button class="filter-btn active" data-category="all">Todos os produtos</button></li>
+          <li><button class="filter-btn" data-category="decoracao">Decoracao</button></li>
+          <li><button class="filter-btn" data-category="mesa-posta">Mesa Posta</button></li>
+          <li><button class="filter-btn" data-category="vasos">Vasos</button></li>
+          <li><button class="filter-btn" data-category="utilidades">Utilidades</button></li>
+          <li><button class="filter-btn" data-category="porta-acessorios">Porta Acessorios</button></li>
+        </ul>
       </div>
-      <div class="product-info">
-        <h3>Bandeja Canelada Marrom</h3>
-        <div class="price-row"><span class="price">R$ 29,90</span></div>
-        <span class="installment">2x de R$ 14,95 sem juros</span>
+      <div class="filter-group">
+        <h4 class="filter-title">Filtrar por</h4>
+        <h5 class="filter-subtitle">COR</h5>
+        <ul class="filter-list color-filters">
+          <li><label class="color-option"><input type="checkbox" data-color="dourado" class="color-checkbox"><span class="color-name">Dourado</span><span class="color-count">(164)</span><span class="color-dot" style="background:#C9A96E;"></span></label></li>
+          <li><label class="color-option"><input type="checkbox" data-color="prata" class="color-checkbox"><span class="color-name">Prata</span><span class="color-count">(75)</span><span class="color-dot" style="background:#C0C0C0;"></span></label></li>
+          <li><label class="color-option"><input type="checkbox" data-color="branco" class="color-checkbox"><span class="color-name">Branco</span><span class="color-count">(16)</span><span class="color-dot" style="background:#F5F5F0;"></span></label></li>
+          <li><label class="color-option"><input type="checkbox" data-color="preto" class="color-checkbox"><span class="color-name">Preto</span><span class="color-count">(14)</span><span class="color-dot" style="background:#1a1a1a;"></span></label></li>
+          <li><label class="color-option"><input type="checkbox" data-color="marrom" class="color-checkbox"><span class="color-name">Marrom</span><span class="color-count">(3)</span><span class="color-dot" style="background:#8B6914;"></span></label></li>
+          <li><label class="color-option"><input type="checkbox" data-color="caramelo" class="color-checkbox"><span class="color-name">Caramelo</span><span class="color-count">(2)</span><span class="color-dot" style="background:#C68E17;"></span></label></li>
+          <li><label class="color-option"><input type="checkbox" data-color="rosa" class="color-checkbox"><span class="color-name">Rosa</span><span class="color-count">(1)</span><span class="color-dot" style="background:#E8B4B8;"></span></label></li>
+        </ul>
+      </div>
+      <div class="filter-group">
+        <h5 class="filter-subtitle">TAMANHO</h5>
+        <ul class="filter-list size-filters">
+          <li><label class="size-option"><input type="checkbox" data-size="pequeno" class="size-checkbox"><span class="size-name">Pequeno</span></label></li>
+          <li><label class="size-option"><input type="checkbox" data-size="medio" class="size-checkbox"><span class="size-name">Medio</span></label></li>
+          <li><label class="size-option"><input type="checkbox" data-size="grande" class="size-checkbox"><span class="size-name">Grande</span></label></li>
+        </ul>
+      </div>
+    </aside>
+
+    <div class="products-main">
+      <div class="products-header">
+        <h2 class="section-title">Nossos Produtos</h2>
+        <p class="products-count"><span id="productCount">12</span> produtos encontrados</p>
+      </div>
+      <div class="products-grid" id="productsGrid">
+        <div class="product-card" data-category="vasos" data-color="branco" data-size="medio" data-name="Kit 2 Vasos Milano">
+          <div class="product-image">
+            <img src="https://images.unsplash.com/photo-1578500494198-246f612d3b3d?q=80&w=600" alt="Kit 2 Vasos Milano">
+            <button class="add-to-cart" data-id="1" data-name="Kit 2 Vasos Milano" data-price="49.90" data-image="https://images.unsplash.com/photo-1578500494198-246f612d3b3d?q=80&w=600">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+            </button>
+          </div>
+          <div class="product-info">
+            <h3 class="product-name">Kit 2 Vasos Milano</h3>
+            <p class="product-price">R$49,90</p>
+            <p class="product-installment">2 x de R$24,95 sem juros</p>
+          </div>
+        </div>
+        <div class="product-card" data-category="vasos" data-color="marrom" data-size="medio" data-name="Kit 2 Vasos Milano Marrom">
+          <div class="product-image">
+            <img src="https://images.unsplash.com/photo-1616627561837-825a8a90c0f5?q=80&w=600" alt="Kit 2 Vasos Milano Marrom">
+            <button class="add-to-cart" data-id="2" data-name="Kit 2 Vasos Milano Marrom" data-price="49.90" data-image="https://images.unsplash.com/photo-1616627561837-825a8a90c0f5?q=80&w=600">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+            </button>
+          </div>
+          <div class="product-info">
+            <h3 class="product-name">Kit 2 Vasos Milano Marrom</h3>
+            <p class="product-price">R$49,90</p>
+            <p class="product-installment">2 x de R$24,95 sem juros</p>
+          </div>
+        </div>
+        <div class="product-card" data-category="vasos" data-color="caramelo" data-size="medio" data-name="Kit 2 Vasos Milano Bege">
+          <div class="product-image">
+            <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?q=80&w=600" alt="Kit 2 Vasos Milano Bege">
+            <button class="add-to-cart" data-id="3" data-name="Kit 2 Vasos Milano Bege" data-price="49.90" data-image="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?q=80&w=600">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+            </button>
+          </div>
+          <div class="product-info">
+            <h3 class="product-name">Kit 2 Vasos Milano Bege</h3>
+            <p class="product-price">R$49,90</p>
+            <p class="product-installment">2 x de R$24,95 sem juros</p>
+          </div>
+        </div>
+        <div class="product-card" data-category="utilidades" data-color="branco" data-size="pequeno" data-name="Suporte para Toalhas de Mao">
+          <div class="product-image">
+            <img src="https://images.unsplash.com/photo-1600607687644-c7171b42498f?q=80&w=600" alt="Suporte para Toalhas de Mao">
+            <button class="add-to-cart" data-id="4" data-name="Suporte para Toalhas de Mao" data-price="8.90" data-image="https://images.unsplash.com/photo-1600607687644-c7171b42498f?q=80&w=600">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+            </button>
+          </div>
+          <div class="product-info">
+            <h3 class="product-name">Suporte para Toalhas de Mao</h3>
+            <p class="product-price">R$8,90</p>
+            <p class="product-installment">a vista</p>
+          </div>
+        </div>
+        <div class="product-card" data-category="mesa-posta" data-color="dourado" data-size="pequeno" data-name="Descanso de Copo Canelado">
+          <div class="product-image">
+            <img src="https://images.unsplash.com/photo-1616464131842-b76ab4f24763?q=80&w=600" alt="Descanso de Copo Canelado">
+            <button class="add-to-cart" data-id="5" data-name="Descanso de Copo Canelado" data-price="35.00" data-image="https://images.unsplash.com/photo-1616464131842-b76ab4f24763?q=80&w=600">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+            </button>
+          </div>
+          <div class="product-info">
+            <h3 class="product-name">Descanso de Copo Canelado</h3>
+            <p class="product-price">R$35,00</p>
+            <p class="product-installment">2 x de R$17,50 sem juros</p>
+          </div>
+        </div>
+        <div class="product-card" data-category="mesa-posta" data-color="prata" data-size="pequeno" data-name="Porta-Guardanapos Arco">
+          <div class="product-image">
+            <img src="https://images.unsplash.com/photo-1584589167171-541ce45f1eea?q=80&w=600" alt="Porta-Guardanapos Arco">
+            <button class="add-to-cart" data-id="6" data-name="Porta-Guardanapos Arco" data-price="19.90" data-image="https://images.unsplash.com/photo-1584589167171-541ce45f1eea?q=80&w=600">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+            </button>
+          </div>
+          <div class="product-info">
+            <h3 class="product-name">Porta-Guardanapos Arco</h3>
+            <p class="product-price">R$19,90</p>
+            <p class="product-installment">2 x de R$9,95 sem juros</p>
+          </div>
+        </div>
+        <div class="product-card" data-category="mesa-posta" data-color="marrom" data-size="medio" data-name="Bandeja Canelada Marrom">
+          <div class="product-image">
+            <img src="https://images.unsplash.com/photo-1615873968403-89e068629265?q=80&w=600" alt="Bandeja Canelada Marrom">
+            <button class="add-to-cart" data-id="7" data-name="Bandeja Canelada Marrom" data-price="29.90" data-image="https://images.unsplash.com/photo-1615873968403-89e068629265?q=80&w=600">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+            </button>
+          </div>
+          <div class="product-info">
+            <h3 class="product-name">Bandeja Canelada Marrom</h3>
+            <p class="product-price">R$29,90</p>
+            <p class="product-installment">2 x de R$14,95 sem juros</p>
+          </div>
+        </div>
+        <div class="product-card" data-category="utilidades" data-color="branco" data-size="grande" data-name="Suporte para Notebook">
+          <div class="product-image">
+            <img src="https://images.unsplash.com/photo-1519710164239-da123dc03ef4?q=80&w=600" alt="Suporte para Notebook">
+            <button class="add-to-cart" data-id="8" data-name="Suporte para Notebook" data-price="35.00" data-image="https://images.unsplash.com/photo-1519710164239-da123dc03ef4?q=80&w=600">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+            </button>
+          </div>
+          <div class="product-info">
+            <h3 class="product-name">Suporte para Notebook</h3>
+            <p class="product-price">R$35,00</p>
+            <p class="product-installment">2 x de R$17,50 sem juros</p>
+          </div>
+        </div>
+        <div class="product-card" data-category="vasos" data-color="preto" data-size="medio" data-name="Vaso Aura Preto">
+          <div class="product-image">
+            <img src="https://images.unsplash.com/photo-1526398009410-cae0f9a1e0f5?q=80&w=600" alt="Vaso Aura Preto">
+            <button class="add-to-cart" data-id="9" data-name="Vaso Aura Preto" data-price="25.00" data-image="https://images.unsplash.com/photo-1526398009410-cae0f9a1e0f5?q=80&w=600">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+            </button>
+          </div>
+          <div class="product-info">
+            <h3 class="product-name">Vaso Aura Preto</h3>
+            <p class="product-price">R$25,00</p>
+            <p class="product-installment">2 x de R$12,50 sem juros</p>
+          </div>
+        </div>
+        <div class="product-card" data-category="decoracao" data-color="rosa" data-size="pequeno" data-name="Vaso Luna Rosa">
+          <div class="product-image">
+            <img src="https://images.unsplash.com/photo-1602143407151-7111542de6e8?q=80&w=600" alt="Vaso Luna Rosa">
+            <button class="add-to-cart" data-id="10" data-name="Vaso Luna Rosa" data-price="30.00" data-image="https://images.unsplash.com/photo-1602143407151-7111542de6e8?q=80&w=600">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+            </button>
+          </div>
+          <div class="product-info">
+            <h3 class="product-name">Vaso Luna Rosa</h3>
+            <p class="product-price">R$30,00</p>
+            <p class="product-installment">2 x de R$15,00 sem juros</p>
+          </div>
+        </div>
+        <div class="product-card" data-category="porta-acessorios" data-color="dourado" data-size="pequeno" data-name="Porta-Joias Dourado">
+          <div class="product-image">
+            <img src="https://images.unsplash.com/photo-1606760227091-3dd870d97f1d?q=80&w=600" alt="Porta-Joias Dourado">
+            <button class="add-to-cart" data-id="11" data-name="Porta-Joias Dourado" data-price="45.00" data-image="https://images.unsplash.com/photo-1606760227091-3dd870d97f1d?q=80&w=600">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+            </button>
+          </div>
+          <div class="product-info">
+            <h3 class="product-name">Porta-Joias Dourado</h3>
+            <p class="product-price">R$45,00</p>
+            <p class="product-installment">2 x de R$22,50 sem juros</p>
+          </div>
+        </div>
+        <div class="product-card" data-category="decoracao" data-color="prata" data-size="grande" data-name="Vaso Ceramica Prata">
+          <div class="product-image">
+            <img src="https://images.unsplash.com/photo-1612196808214-b7e239e5bbae?q=80&w=600" alt="Vaso Ceramica Prata">
+            <button class="add-to-cart" data-id="12" data-name="Vaso Ceramica Prata" data-price="55.00" data-image="https://images.unsplash.com/photo-1612196808214-b7e239e5bbae?q=80&w=600">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+            </button>
+          </div>
+          <div class="product-info">
+            <h3 class="product-name">Vaso Ceramica Prata</h3>
+            <p class="product-price">R$55,00</p>
+            <p class="product-installment">2 x de R$27,50 sem juros</p>
+          </div>
+        </div>
+      </div>
+      <div class="no-results" id="noResults" style="display:none;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        <h3>Nenhum produto encontrado</h3>
+        <p>Tente ajustar os filtros ou a busca.</p>
       </div>
     </div>
-
-    <div class="product-card">
-      <div class="product-img" style="background-image:url('https://images.unsplash.com/photo-1519710164239-da123dc03ef4?q=80&w=600');">
-      </div>
-      <div class="product-info">
-        <h3>Suporte para Notebook</h3>
-        <div class="price-row"><span class="price">R$ 35,00</span></div>
-        <span class="installment">2x de R$ 17,50 sem juros</span>
-      </div>
-    </div>
-
-    <div class="product-card">
-      <div class="product-img" style="background-image:url('https://images.unsplash.com/photo-1616627561837-825a8a90c0f5?q=80&w=600');">
-        <span class="tag">frete grátis</span>
-      </div>
-      <div class="product-info">
-        <h3>Vaso Aura Preto</h3>
-        <div class="price-row"><span class="price">R$ 25,00</span></div>
-        <span class="installment">2x de R$ 12,50 sem juros</span>
-      </div>
-    </div>
-
-    <div class="product-card">
-      <div class="product-img" style="background-image:url('https://images.unsplash.com/photo-1600607687644-c7171b42498f?q=80&w=600');">
-      </div>
-      <div class="product-info">
-        <h3>Suporte para Toalhas</h3>
-        <div class="price-row"><span class="price">R$ 8,90</span></div>
-        <span class="installment">à vista</span>
-      </div>
-    </div>
-
   </div>
 </section>
 
-<section class="benefits">
-  <div class="benefits-inner">
-    <div>
-      <h3>ENVIO RÁPIDO</h3>
-      <p>Para todo o Brasil</p>
-    </div>
-    <div>
-      <h3>PARCELAMENTO FACILITADO</h3>
-      <p>Em até 2x sem juros</p>
-    </div>
-    <div>
-      <h3>TROCA GARANTIDA</h3>
-      <p>Até 7 dias após o recebimento</p>
-    </div>
+<section class="benefits-bar">
+  <div class="benefit-item">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 16"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>
+    <div><h4>ENVIO RAPIDO</h4><p>Para todo o Brasil</p></div>
+  </div>
+  <div class="benefit-item">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect><line x1="1" y1="10" x2="23" y2="10"></line></svg>
+    <div><h4>PARCELAMENTO FACILITADO</h4><p>Em ate 2x sem juros</p></div>
+  </div>
+  <div class="benefit-item">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"></path></svg>
+    <div><h4>TROCA GARANTIDA</h4><p>Ate 7 dias apos o recebimento</p></div>
   </div>
 </section>
 
 <footer>
   <div class="footer-inner">
-    <div>
-      <div class="logo">HomeLab</div>
-      <p class="desc">Peças de decoração selecionadas para deixar sua casa com mais identidade e conforto.</p>
+    <div class="footer-brand">
+      <div class="logo"><span class="logo-main">HOMELAB 3D</span><span class="logo-sub">HOME</span></div>
+      <p class="footer-desc">Pecas de decoracao selecionadas para deixar sua casa com mais identidade e conforto.</p>
     </div>
-    <div>
+    <div class="footer-links">
       <h4>Loja</h4>
-      <ul>
-        <li><a href="#">Início</a></li>
-        <li><a href="#">Produtos</a></li>
-        <li><a href="#">Contato</a></li>
-      </ul>
+      <ul><li><a href="#">Inicio</a></li><li><a href="#produtos">Produtos</a></li><li><a href="#">Contato</a></li></ul>
     </div>
-    <div>
+    <div class="footer-links">
       <h4>Redes</h4>
-      <ul>
-        <li><a href="#">WhatsApp</a></li>
-        <li><a href="#">Instagram</a></li>
-      </ul>
+      <ul><li><a href="#">WhatsApp</a></li><li><a href="#">Instagram</a></li></ul>
     </div>
   </div>
   <div class="footer-bottom">
-    <span>Copyright HomeLab — 2026. Todos os direitos reservados.</span>
-    <span>Feito com carinho ✦</span>
+    <span>Copyright HOMELAB 3D — 2026. Todos os direitos reservados.</span>
+    <span>Feito com carinho</span>
   </div>
 </footer>
 
+<div class="cart-overlay" id="cartOverlay"></div>
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="cart-header">
+    <h3>Seu Carrinho</h3>
+    <button class="cart-close" id="cartClose">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+    </button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <div class="cart-empty" id="cartEmpty">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+      <p>Seu carrinho esta vazio</p>
+      <span>Adicione produtos para continuar</span>
+    </div>
+  </div>
+  <div class="cart-footer" id="cartFooter" style="display:none;">
+    <div class="cart-subtotal"><span>Subtotal</span><span id="cartSubtotal">R$0,00</span></div>
+    <button class="checkout-btn">Finalizar Compra</button>
+    <p class="cart-note">Frete calculado na finalizacao</p>
+  </div>
+</div>
+
+<a href="https://wa.me/" class="whatsapp-float" target="_blank">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<div class="toast" id="toast">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+  <span id="toastMessage">Produto adicionado ao carrinho!</span>
+</div>
+
+<!-- MODAL LOGIN/CADASTRO -->
+<div class="auth-overlay" id="authOverlay" style="display:none;">
+  <div class="auth-modal">
+    <button class="auth-close" id="authClose">&times;</button>
+    <div class="auth-tabs">
+      <button class="auth-tab active" data-tab="login">Entrar</button>
+      <button class="auth-tab" data-tab="register">Cadastrar</button>
+    </div>
+
+    <form id="loginForm" class="auth-form" autocomplete="on">
+      <label class="auth-label" for="loginEmail">Email</label>
+      <input class="auth-input" type="email" id="loginEmail" placeholder="seu@email.com" required>
+      <label class="auth-label" for="loginPassword">Senha</label>
+      <input class="auth-input" type="password" id="loginPassword" placeholder="Sua senha" required>
+      <button type="submit" class="auth-submit">Entrar</button>
+      <button type="button" class="auth-link" id="forgotPassword">Esqueci minha senha</button>
+    </form>
+
+    <form id="registerForm" class="auth-form" style="display:none;" autocomplete="on">
+      <label class="auth-label" for="regName">Nome</label>
+      <input class="auth-input" type="text" id="regName" placeholder="Seu nome" required>
+      <label class="auth-label" for="regPhone">Telefone (opcional)</label>
+      <input class="auth-input" type="tel" id="regPhone" placeholder="(00) 00000-0000">
+      <label class="auth-label" for="regEmail">Email</label>
+      <input class="auth-input" type="email" id="regEmail" placeholder="seu@email.com" required>
+      <label class="auth-label" for="regPassword">Senha</label>
+      <input class="auth-input" type="password" id="regPassword" placeholder="Minimo 6 caracteres" required>
+      <button type="submit" class="auth-submit">Criar conta</button>
+    </form>
+
+    <div class="auth-divider"><span>ou</span></div>
+    <button type="button" class="auth-google" id="googleLogin">
+      <svg viewBox="0 0 24 24" width="18" height="18"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.27-4.74 3.27-8.1z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+      Entrar com Google
+    </button>
+  </div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-storage-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-functions-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script src="auth.js"></script>
 <script src="script.js"></script>
+<script>
+  const authOpen = () => {
+    const overlay = document.getElementById('authOverlay');
+    if (overlay) { overlay.style.display = 'flex'; return true; }
+    return false;
+  };
+  document.addEventListener('DOMContentLoaded', () => {
+    document.addEventListener('click', (e) => {
+      const link = e.target.closest('.action-link[href="#"]');
+      if (link) {
+        e.preventDefault();
+        if (!authOpen()) window.location.hash = '#auth';
+      }
+    });
+
+    const overlay = document.getElementById('authOverlay');
+    const closeBtn = document.getElementById('authClose');
+    const tabs = document.querySelectorAll('.auth-tab');
+    const loginForm = document.getElementById('loginForm');
+    const registerForm = document.getElementById('registerForm');
+    const authModule = window.authModule;
+
+    function closeModal() { if (overlay) overlay.style.display = 'none'; }
+    if (closeBtn) closeBtn.onclick = closeModal;
+    if (overlay) overlay.onclick = (e) => { if (e.target === overlay) closeModal(); };
+
+    tabs.forEach(tab => {
+      tab.onclick = () => {
+        const tabName = tab.dataset.tab;
+        tabs.forEach(t => t.classList.toggle('active', t === tab));
+        if (loginForm) loginForm.style.display = tabName === 'login' ? 'flex' : 'none';
+        if (registerForm) registerForm.style.display = tabName === 'register' ? 'flex' : 'none';
+      };
+    });
+
+    if (loginForm) loginForm.onsubmit = async (e) => {
+      e.preventDefault();
+      const email = document.getElementById('loginEmail').value.trim();
+      const password = document.getElementById('loginPassword').value;
+      const result = await authModule.loginUser(email, password);
+      if (result.success) closeModal(); else alert(result.error);
+    };
+
+    if (registerForm) registerForm.onsubmit = async (e) => {
+      e.preventDefault();
+      const name = document.getElementById('regName').value.trim();
+      const phone = document.getElementById('regPhone').value.trim();
+      const email = document.getElementById('regEmail').value.trim();
+      const password = document.getElementById('regPassword').value;
+      if (password.length < 6) { alert('A senha deve ter pelo menos 6 caracteres.'); return; }
+      const result = await authModule.registerUser(email, password, name, phone);
+      if (result.success) closeModal(); else alert(result.error);
+    };
+
+    const forgot = document.getElementById('forgotPassword');
+    if (forgot) forgot.onclick = async () => {
+      const email = document.getElementById('loginEmail').value.trim();
+      if (!email) { alert('Digite seu email primeiro.'); return; }
+      const result = await authModule.resetPassword(email);
+      alert(result.success ? 'Email de recuperacao enviado!' : result.error);
+    };
+
+    const google = document.getElementById('googleLogin');
+    if (google) {
+      google.addEventListener('click', async () => {
+        try {
+          if (typeof window.authModule === 'undefined') {
+            alert('authModule não carregou. Abrindo Console (F12) para ver erro...');
+            throw new Error('window.authModule is undefined — auth.js pode ter falhado');
+          }
+          const result = await window.authModule.loginWithGoogle();
+          if (result.success) closeModal(); else alert('Erro no login Google: ' + result.error);
+        } catch (err) {
+          console.error('[auth-debug] detalhes do erro:', err);
+          alert('Erro no login Google: ' + err.message);
+        }
+      });
+    }
+  });
+</script>
+
 </body>
 </html>
