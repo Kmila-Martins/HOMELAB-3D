@@ -418,17 +418,29 @@ body {
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-functions-compat.js"></script>
  
 <!-- Modulos -->
-<script src="firebase-config.js?v=4"></script>
-<script src="ui-feedback.js?v=4"></script>
-<script src="auth.js?v=4"></script>
-<script src="cart-sync.js?v=4"></script>
-<script src="checkout.js?v=4"></script>
-<script src="orders.js?v=4"></script>
+<script src="firebase-config.js?v=5"></script>
+<script src="ui-feedback.js?v=5"></script>
+<script src="auth.js?v=5"></script>
+<script src="cart-sync.js?v=5"></script>
+<script src="checkout.js?v=5"></script>
+<script src="orders.js?v=5"></script>
  
 <script>
 let selectedShipping = null;
 let selectedPayment = 'card';
 let cartItems = [];
+let currentShippingOptions = [];
+
+function normalizeShippingOption(option) {
+  option = option || {};
+  return {
+    id: option.id != null ? String(option.id) : '',
+    name: option.name || 'Frete',
+    price: Number(option.price) || 0,
+    deliveryTime: option.deliveryTime || 'Prazo a combinar',
+    carrier: option.carrier || 'Transportadora'
+  };
+}
 
 function showToast(message) {
   const toast = document.createElement('div');
@@ -517,8 +529,10 @@ async function searchCEP() {
  
 function renderShippingOptions(options) {
   const container = document.getElementById('shippingOptions');
-  container.innerHTML = options.map((opt, i) => `
-    <label class="shipping-option ${i === 0 ? 'selected' : ''}" onclick="selectShipping(this, ${opt.price}, '${opt.name}')">
+  currentShippingOptions = (Array.isArray(options) ? options : []).map(normalizeShippingOption);
+
+  container.innerHTML = currentShippingOptions.map((opt, i) => `
+    <label class="shipping-option ${i === 0 ? 'selected' : ''}" data-id="${opt.id}" onclick="selectShipping(this)">
       <input type="radio" name="shipping" value="${opt.id}" ${i === 0 ? 'checked' : ''}>
       <div class="shipping-info">
         <div class="shipping-name">${opt.name}</div>
@@ -528,16 +542,21 @@ function renderShippingOptions(options) {
     </label>
   `).join('');
  
-  if (options.length > 0) {
-    selectedShipping = { name: options[0].name, price: options[0].price };
+  if (currentShippingOptions.length > 0) {
+    selectedShipping = { ...currentShippingOptions[0] };
+    updateTotal();
+  } else {
+    selectedShipping = null;
     updateTotal();
   }
 }
  
-function selectShipping(el, price, name) {
+function selectShipping(el) {
+  const option = currentShippingOptions.find(opt => opt.id === String(el.dataset.id));
+  if (!option) return;
   document.querySelectorAll('.shipping-option').forEach(o => o.classList.remove('selected'));
   el.classList.add('selected');
-  selectedShipping = { name, price };
+  selectedShipping = { ...option };
   updateTotal();
 }
  

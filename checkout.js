@@ -62,25 +62,27 @@
 
   function buildOrderData(orderId, cartItems, shippingOption, customerData, status, paymentMethod) {
     const subtotal = getCartSubtotal();
-    const shipping = Number(shippingOption.price) || 0;
+    const shippingOptionData = shippingOption && typeof shippingOption === 'object' ? shippingOption : {};
+    const shipping = Number(shippingOptionData.price) || 0;
     const user = getCurrentUser();
 
     return {
       orderId: orderId,
       userId: user ? user.uid : null,
-      customer: customerData,
-      items: cartItems.map(item => ({
-        productId: item.id,
-        name: item.name,
-        price: Number(item.price),
-        quantity: Number(item.quantity),
-        image: item.image
+      customer: customerData || {},
+      items: (cartItems || []).map(item => ({
+        productId: item.id != null ? String(item.id) : '',
+        name: item.name || 'Produto',
+        price: Number(item.price) || 0,
+        quantity: Number(item.quantity) || 1,
+        image: item.image || ''
       })),
       subtotal: subtotal,
       shipping: {
-        method: shippingOption.name,
+        method: shippingOptionData.name || 'Frete',
         price: shipping,
-        deliveryTime: shippingOption.deliveryTime
+        deliveryTime: shippingOptionData.deliveryTime || 'Prazo a combinar',
+        carrier: shippingOptionData.carrier || 'Transportadora'
       },
       total: subtotal + shipping,
       status: status,
