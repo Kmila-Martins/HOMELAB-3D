@@ -928,6 +928,7 @@ footer {
 .auth-submit { margin-top: 10px; padding: 12px; border: none; border-radius: var(--radius-sm); background: var(--clay); color: var(--white); font-size: 15px; font-weight: 600; cursor: pointer; font-family: inherit; }
 .auth-submit:hover { background: var(--clay-dark); }
 .auth-link { background: none; border: none; color: var(--clay-dark); font-size: 13px; cursor: pointer; text-align: center; margin-top: 4px; font-family: inherit; }
+.auth-hint { font-size: 12px; color: var(--ink-soft); text-align: center; margin-top: 8px; line-height: 1.4; }
 .auth-divider { display: flex; align-items: center; gap: 10px; margin: 16px 0 12px; color: var(--ink-soft); font-size: 12px; }
 .auth-divider::before, .auth-divider::after { content: ""; flex: 1; height: 1px; background: var(--line); }
 .auth-google { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; padding: 11px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--white); font-family: inherit; font-size: 14px; font-weight: 500; color: var(--ink); cursor: pointer; }

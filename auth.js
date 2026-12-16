@@ -125,6 +125,7 @@ async function resetPassword(email) {
     showToast('Email de recuperacao enviado!');
     return { success: true };
   } catch (error) {
+    console.error('Erro ao recuperar senha:', error);
     return { success: false, error: getAuthErrorMessage(error.code) };
   }
 }
@@ -238,12 +239,18 @@ async function toggleUserMenu() {
 function getAuthErrorMessage(code) {
   const messages = {
     'auth/email-already-in-use': 'Este email ja esta cadastrado.',
-    'auth/invalid-email': 'Email invalido.',
+    'auth/invalid-email': 'Email invalido. Confira se digitou corretamente.',
+    'auth/missing-email': 'Digite seu email.',
     'auth/weak-password': 'A senha deve ter pelo menos 6 caracteres.',
-    'auth/user-not-found': 'Usuario nao encontrado.',
-    'auth/wrong-password': 'Senha incorreta.',
+    'auth/user-not-found': 'Conta nao encontrada. Se voce criou a conta com o Google, use o botao "Entrar com Google".',
+    'auth/wrong-password': 'Senha incorreta. Se sua conta foi criada com o Google, use o botao "Entrar com Google".',
+    'auth/invalid-credential': 'Email ou senha invalidos. Se sua conta foi criada com o Google, use o botao "Entrar com Google".',
+    'auth/invalid-login-credentials': 'Email ou senha invalidos. Se sua conta foi criada com o Google, use o botao "Entrar com Google".',
+    'auth/account-exists-with-different-credential': 'Este email ja usa outro metodo de login. Use o botao "Entrar com Google".',
+    'auth/operation-not-allowed': 'Este metodo de login esta desativado.',
     'auth/too-many-requests': 'Muitas tentativas. Tente novamente mais tarde.',
     'auth/popup-closed-by-user': 'Login cancelado.',
+    'auth/cancelled-popup-request': 'Login cancelado.',
     'auth/network-request-failed': 'Erro de conexao. Verifique sua internet.'
   };
   return messages[code] || 'Ocorreu um erro. Tente novamente.';

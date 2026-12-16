@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 
@@ -235,6 +235,7 @@
       <input class="auth-input" type="password" id="loginPassword" placeholder="Sua senha" required>
       <button type="submit" class="auth-submit">Entrar</button>
       <button type="button" class="auth-link" id="forgotPassword">Esqueci minha senha</button>
+      <p class="auth-hint">Conta criada com o Google? Use o botão "Entrar com Google" abaixo.</p>
     </form>
 
     <form id="registerForm" class="auth-form" style="display:none;" autocomplete="on">
@@ -262,10 +263,10 @@
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-storage-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-functions-compat.js"></script>
-<script src="firebase-config.js?v=2"></script>
-<script src="auth.js?v=2"></script>
-<script src="cart-sync.js?v=2"></script>
-<script src="script.js?v=2"></script>
+<script src="firebase-config.js?v=3"></script>
+<script src="auth.js?v=3"></script>
+<script src="cart-sync.js?v=3"></script>
+<script src="script.js?v=3"></script>
 <script>
   const authOpen = () => {
     const overlay = document.getElementById('authOverlay');
@@ -324,6 +325,7 @@
     if (forgot) forgot.onclick = async () => {
       const email = document.getElementById('loginEmail').value.trim();
       if (!email) { alert('Digite seu email primeiro.'); return; }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { alert('Digite um email valido.'); return; }
       const result = await authModule.resetPassword(email);
       alert(result.success ? 'Email de recuperacao enviado!' : result.error);
     };
