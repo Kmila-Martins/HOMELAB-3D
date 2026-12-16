@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Detalhes do Pedido - HOMELAB 3D</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root { --cream:#FAF5EE; --beige:#EFE3D2; --clay:#C69B78; --ink:#3A2E27; --ink-soft:#7A6C60; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:'Inter',sans-serif; background:var(--cream); color:var(--ink); min-height:100vh; }
+  header { padding:22px 6vw; border-bottom:1px solid var(--beige); display:flex; justify-content:space-between; align-items:center; }
+  .logo { font-family:'Cormorant Garamond',serif; font-size:26px; letter-spacing:3px; cursor:pointer; }
+  main { max-width:760px; margin:0 auto; padding:44px 20px; }
+  h1 { font-family:'Cormorant Garamond',serif; font-size:34px; font-weight:500; margin-bottom:20px; }
+  .box { background:#fff; border:1px solid var(--beige); border-radius:16px; padding:24px; margin-bottom:16px; color:var(--ink-soft); font-size:14px; line-height:1.6; }
+  .box h2, .box h3 { font-family:'Cormorant Garamond',serif; color:var(--ink); font-weight:600; margin-bottom:10px; }
+  .box a { color:var(--ink); }
+  .back { display:inline-block; margin-top:8px; padding:12px 22px; border-radius:999px; background:var(--ink); color:var(--cream); text-decoration:none; font-size:14px; }
+  /* estilos usados por orders.js */
+  .order-detail-header { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:14px; }
+  .order-detail-header h2 { font-family:'Cormorant Garamond',serif; font-size:28px; color:var(--ink); }
+  .status-badge { display:inline-block; padding:4px 12px; border-radius:999px; font-size:12px; font-weight:600; background:#EFE3D2; color:var(--ink); }
+  .status-badge.success { background:#E4F0DF; color:#43663A; }
+  .status-badge.warning { background:#F7EED6; color:#8A6D2F; }
+  .status-badge.info { background:#E3ECF5; color:#33587A; }
+  .status-badge.danger { background:#F7E1DE; color:#8C3A30; }
+  .order-detail-info, .order-detail-customer { background:var(--cream); border-radius:12px; padding:16px; margin:14px 0; }
+  .order-detail-items h3 { font-family:'Cormorant Garamond',serif; font-size:22px; color:var(--ink); margin:18px 0 10px; }
+  .detail-item { display:flex; gap:14px; align-items:center; padding:10px 0; border-bottom:1px solid var(--beige); }
+  .detail-item img { width:56px; height:56px; object-fit:cover; border-radius:8px; }
+  .item-name { color:var(--ink); font-weight:500; }
+  .order-detail-totals { margin-top:16px; }
+  .total-row { display:flex; justify-content:space-between; padding:6px 0; }
+  .total-row.total-final { font-weight:600; color:var(--ink); font-size:18px; border-top:1px solid var(--beige); margin-top:8px; padding-top:12px; }
+  .order-detail p { margin-bottom:4px; }
+  .order-detail strong { color:var(--ink); }
+</style>
+</head>
+<body>
+<header>
+  <div class="logo" onclick="window.location.href='index.html'">HOMELAB 3D</div>
+  <a href="index.html" style="color:var(--ink-soft);text-decoration:none;font-size:14px;">Voltar para a loja</a>
+</header>
+<main>
+  <h1>Detalhes do pedido</h1>
+  <div id="orderContainer" class="box">Carregando...</div>
+  <a class="back" href="index.html">Voltar para a loja</a>
+</main>
+
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-storage-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script src="auth.js"></script>
+<script src="orders.js"></script>
+<script>
+(function () {
+  const container = document.getElementById('orderContainer');
+
+  function showMessage(html) {
+    container.innerHTML = html;
+  }
+
+  window.addEventListener('authStateChanged', async (e) => {
+    const { user } = e.detail;
+    if (!user) {
+      showMessage('Entre na sua conta para visualizar os detalhes deste pedido. <a href="index.html">Ir para o login</a>');
+      return;
+    }
+
+    const params = new URLSearchParams(window.location.search);
+    const orderId = params.get('id');
+    if (!orderId) {
+      showMessage('Pedido nao informado.');
+      return;
+    }
+
+    const order = await window.ordersModule.getOrderById(orderId);
+    if (!order) {
+      showMessage('Pedido nao encontrado ou voce nao tem permissao para visualiza-lo.');
+      return;
+    }
+
+    container.className = '';
+    container.style.background = '#fff';
+    container.style.border = '1px solid var(--beige)';
+    window.ordersModule.renderOrderDetail(order, 'orderContainer');
+  });
+})();
+</script>
+</body>
+</html>

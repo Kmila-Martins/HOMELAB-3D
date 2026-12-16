@@ -1,11 +1,15 @@
 // ============================================
 // ORDERS - Historico de Pedidos e Rastreamento
 // ============================================
-
-const { db, COLLECTIONS, formatPrice } = window.firebaseApp;
+(function () {
+const { db, COLLECTIONS, formatPrice, generateId } = window.firebaseApp;
 const { getCurrentUser } = window.authModule;
 
 let ordersUnsubscribe = null;
+
+function toast(message) {
+  if (typeof window.showToast === 'function') window.showToast(message);
+}
 
 // ========== CRIAR PEDIDO ==========
 async function createOrder(orderData) {
@@ -58,18 +62,21 @@ function loadUserOrders(callback) {
 
 // ========== CARREGAR TODOS OS PEDIDOS (Admin) ==========
 function loadAllOrders(callback, statusFilter = null) {
-  let query = db.collection(COLLECTIONS.ORDERS).orderBy('createdAt', 'desc');
-
-  if (statusFilter) {
-    query = query.where('status', '==', statusFilter);
-  }
+  // Filtra o status no cliente para nao exigir indice composto no Firestore
+  const query = db.collection(COLLECTIONS.ORDERS).orderBy('createdAt', 'desc');
 
   return query.onSnapshot((snapshot) => {
     const orders = [];
     snapshot.forEach(doc => {
-      orders.push({ id: doc.id, ...doc.data() });
+      const order = { id: doc.id, ...doc.data() };
+      if (!statusFilter || order.status === statusFilter) {
+        orders.push(order);
+      }
     });
     callback(orders);
+  }, (error) => {
+    console.error('Erro ao carregar pedidos:', error);
+    callback([]);
   });
 }
 
@@ -97,7 +104,7 @@ async function updateOrderStatus(orderId, newStatus, trackingCode = null) {
 
     await db.collection(COLLECTIONS.ORDERS).doc(orderId).update(updateData);
 
-    showToast(`Status atualizado para: ${getStatusLabel(newStatus)}`);
+    toast(`Status atualizado para: ${getStatusLabel(newStatus)}`);
     return { success: true };
   } catch (error) {
     console.error('Erro ao atualizar status:', error);
@@ -115,7 +122,7 @@ async function cancelOrder(orderId, reason = '') {
       updatedAt: firebase.firestore.FieldValue.serverTimestamp()
     });
 
-    showToast('Pedido cancelado');
+    toast('Pedido cancelado');
     return { success: true };
   } catch (error) {
     return { success: false, error: error.message };
@@ -322,3 +329,4 @@ window.ordersModule = {
   renderOrdersList,
   renderOrderDetail
 };
+})();

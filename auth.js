@@ -2,8 +2,17 @@
 // AUTHENTICATION (Firebase Auth)
 // Login, Cadastro, Logout, Estado do Usuario
 // ============================================
-
+(function () {
 const { auth: firebaseAuth, db: firebaseDb, COLLECTIONS: FIREBASE_COLLECTIONS } = window.firebaseApp;
+
+function escapeHtml(value) {
+  return String(value == null ? '' : value)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
 
 // Estado do usuario
 let currentUser = null;
@@ -138,7 +147,7 @@ async function updateUserProfile(data) {
 
 // ========== SINCRONIZAR CARRINHO ANONIMO ==========
 async function syncAnonymousCart(userId) {
-  const localCart = JSON.parse(localStorage.getItem('miuseCart')) || [];
+  const localCart = JSON.parse(localStorage.getItem('homelabCart') || localStorage.getItem('miuseCart')) || [];
   if (localCart.length === 0) return;
 
   try {
@@ -158,6 +167,7 @@ async function syncAnonymousCart(userId) {
       });
     }
 
+    localStorage.removeItem('homelabCart');
     localStorage.removeItem('miuseCart');
   } catch (error) {
     console.error('Erro ao sincronizar carrinho:', error);
@@ -186,7 +196,7 @@ function updateUIForLoggedUser(user) {
         <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
         <circle cx="12" cy="7" r="4"></circle>
       </svg>
-      <span>${user.displayName || 'Minha Conta'}</span>
+      <span>${escapeHtml(user.displayName || 'Minha Conta')}</span>
     `;
     loginLink.onclick = (e) => {
       e.preventDefault();
@@ -213,8 +223,10 @@ function updateUIForGuest() {
   }
 }
 
-function toggleUserMenu() {
-  console.log('Menu do usuario');
+async function toggleUserMenu() {
+  if (confirm('Deseja sair da sua conta?')) {
+    await logoutUser();
+  }
 }
 
 // ========== MENSAGENS DE ERRO ==========
@@ -241,7 +253,9 @@ window.authModule = {
   resetPassword,
   updateUserProfile,
   getCurrentUser: () => currentUser,
-  isAdmin: () => isAdmin
+  isAdmin: () => isAdmin,
+  toggleUserMenu
 };
 
 console.log('[auth] window.authModule definido:', !!window.authModule);
+})();

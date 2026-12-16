@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Carrinho - HOMELAB 3D</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root { --cream:#FAF5EE; --beige:#EFE3D2; --clay:#C69B78; --ink:#3A2E27; --ink-soft:#7A6C60; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:'Inter',sans-serif; background:var(--cream); color:var(--ink); min-height:100vh; display:flex; flex-direction:column; }
+  header { padding:22px 6vw; border-bottom:1px solid var(--beige); display:flex; justify-content:space-between; align-items:center; }
+  .logo { font-family:'Cormorant Garamond',serif; font-size:26px; letter-spacing:3px; cursor:pointer; }
+  main { flex:1; max-width:760px; width:100%; margin:0 auto; padding:44px 20px; }
+  h1 { font-family:'Cormorant Garamond',serif; font-size:36px; font-weight:500; margin-bottom:8px; }
+  .sub { color:var(--ink-soft); font-size:14px; margin-bottom:26px; }
+  .item { display:flex; align-items:center; gap:16px; background:#fff; border:1px solid var(--beige); border-radius:14px; padding:14px; margin-bottom:12px; }
+  .item img { width:64px; height:64px; object-fit:cover; border-radius:10px; }
+  .item-info { flex:1; }
+  .item-name { font-weight:500; font-size:15px; }
+  .item-price { color:var(--ink-soft); font-size:13px; margin-top:4px; }
+  .empty { background:#fff; border:1px dashed var(--beige); border-radius:16px; padding:40px 24px; text-align:center; color:var(--ink-soft); }
+  .footer { display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap; margin-top:24px; }
+  .total { font-size:16px; }
+  .total strong { font-family:'Cormorant Garamond',serif; font-size:26px; margin-left:8px; }
+  .btn { padding:13px 24px; border-radius:999px; text-decoration:none; font-size:14px; font-weight:500; border:1px solid var(--ink); color:var(--ink); background:transparent; cursor:pointer; display:inline-block; }
+  .btn.primary { background:var(--ink); color:var(--cream); }
+</style>
+</head>
+<body>
+<header>
+  <div class="logo" onclick="window.location.href='index.html'">HOMELAB 3D</div>
+  <a href="index.html" style="color:var(--ink-soft);text-decoration:none;font-size:14px;">Voltar para a loja</a>
+</header>
+<main>
+  <h1>Seu carrinho</h1>
+  <p class="sub">Confira os itens antes de finalizar a compra.</p>
+  <div id="cartList"><div class="empty">Carregando carrinho...</div></div>
+  <div class="footer" id="cartFooter" style="display:none;">
+    <div class="total">Total: <strong id="cartTotal">R$ 0,00</strong></div>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;">
+      <a class="btn" href="index.html">Continuar comprando</a>
+      <a class="btn primary" href="checkout.html">Finalizar compra</a>
+    </div>
+  </div>
+</main>
+
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-storage-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script src="auth.js"></script>
+<script src="cart-sync.js"></script>
+<script>
+(function () {
+  function render() {
+    const items = window.cartSync.getCartItems();
+    const list = document.getElementById('cartList');
+    const footer = document.getElementById('cartFooter');
+    const totalEl = document.getElementById('cartTotal');
+
+    if (items.length === 0) {
+      list.innerHTML = '<div class="empty">Seu carrinho esta vazio.<br><br><a class="btn primary" href="index.html">Ver produtos</a></div>';
+      footer.style.display = 'none';
+      return;
+    }
+
+    let total = 0;
+    list.innerHTML = items.map(item => {
+      total += item.price * item.quantity;
+      return `
+        <div class="item">
+          <img src="${item.image}" alt="${item.name}">
+          <div class="item-info">
+            <div class="item-name">${item.name}</div>
+            <div class="item-price">${item.quantity} x R$ ${Number(item.price).toFixed(2).replace('.', ',')}</div>
+          </div>
+          <div style="font-weight:500;">R$ ${(item.price * item.quantity).toFixed(2).replace('.', ',')}</div>
+        </div>`;
+    }).join('');
+
+    totalEl.textContent = 'R$ ' + total.toFixed(2).replace('.', ',');
+    footer.style.display = 'flex';
+  }
+
+  window.addEventListener('cartUpdated', render);
+  window.cartSync.ready.then(render);
+  document.addEventListener('DOMContentLoaded', render);
+})();
+</script>
+</body>
+</html>

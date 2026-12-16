@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pedido Recebido - HOMELAB 3D</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root { --cream:#FAF5EE; --beige:#EFE3D2; --clay:#C69B78; --ink:#3A2E27; --ink-soft:#7A6C60; --sage:#93A382; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:'Inter',sans-serif; background:var(--cream); color:var(--ink); min-height:100vh; display:flex; flex-direction:column; }
+  header { padding:22px 6vw; border-bottom:1px solid var(--beige); display:flex; justify-content:space-between; align-items:center; }
+  .logo { font-family:'Cormorant Garamond',serif; font-size:26px; letter-spacing:3px; cursor:pointer; }
+  main { flex:1; display:flex; align-items:center; justify-content:center; padding:48px 20px; }
+  .card { background:#fff; border:1px solid var(--beige); border-radius:18px; padding:44px 38px; max-width:560px; width:100%; text-align:center; box-shadow:0 20px 50px rgba(58,46,39,.08); }
+  .icon { width:72px; height:72px; border-radius:50%; background:rgba(147,163,130,.18); color:var(--sage); display:flex; align-items:center; justify-content:center; margin:0 auto 22px; }
+  h1 { font-family:'Cormorant Garamond',serif; font-size:34px; font-weight:500; margin-bottom:10px; }
+  p { color:var(--ink-soft); line-height:1.6; font-size:15px; }
+  .order { margin:24px 0; padding:16px; border-radius:12px; background:var(--cream); border:1px dashed var(--beige); font-size:14px; }
+  .order strong { color:var(--ink); }
+  .status { display:inline-block; margin-top:6px; padding:4px 12px; border-radius:999px; background:#F7EED6; color:#8A6D2F; font-size:12px; font-weight:600; }
+  .status.paid { background:#E4F0DF; color:#43663A; }
+  .actions { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-top:26px; }
+  .btn { padding:13px 24px; border-radius:999px; text-decoration:none; font-size:14px; font-weight:500; border:1px solid var(--ink); cursor:pointer; background:transparent; color:var(--ink); }
+  .btn.primary { background:var(--ink); color:var(--cream); }
+</style>
+</head>
+<body>
+<header>
+  <div class="logo" onclick="window.location.href='index.html'">HOMELAB 3D</div>
+  <a href="index.html" style="color:var(--ink-soft);text-decoration:none;font-size:14px;">Voltar para a loja</a>
+</header>
+<main>
+  <div class="card">
+    <div class="icon">
+      <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+    </div>
+    <h1>Pedido recebido!</h1>
+    <p>Obrigada por comprar na HOMELAB 3D. Assim que o pagamento for confirmado, o pedido sera atualizado automaticamente.</p>
+    <div class="order">
+      Pedido <strong id="orderId">-</strong>
+      <div><span id="orderStatus" class="status">Aguardando confirmacao do pagamento</span></div>
+    </div>
+    <p style="font-size:13px;">Voce pode acompanhar o status na pagina de detalhes do pedido.</p>
+    <div class="actions">
+      <a class="btn primary" href="index.html">Continuar comprando</a>
+      <a class="btn" id="orderLink" href="#" style="display:none;">Ver detalhes do pedido</a>
+    </div>
+  </div>
+</main>
+
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-storage-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script src="auth.js"></script>
+<script src="orders.js"></script>
+<script>
+(function () {
+  const params = new URLSearchParams(window.location.search);
+  const orderId = params.get('order');
+  const orderIdEl = document.getElementById('orderId');
+  const statusEl = document.getElementById('orderStatus');
+  const orderLink = document.getElementById('orderLink');
+
+  if (!orderId) {
+    orderIdEl.textContent = '-';
+    statusEl.textContent = 'Pedido nao informado';
+    return;
+  }
+  orderIdEl.textContent = '#' + orderId;
+  orderLink.href = 'pedido.html?id=' + encodeURIComponent(orderId);
+  orderLink.style.display = 'inline-block';
+
+  const STATUS = {
+    pending: 'Aguardando pagamento',
+    awaiting_payment: 'Aguardando pagamento',
+    paid: 'Pagamento confirmado',
+    processing: 'Em processamento',
+    shipped: 'Enviado',
+    delivered: 'Entregue',
+    cancelled: 'Cancelado'
+  };
+
+  window.addEventListener('authStateChanged', async (e) => {
+    if (!e.detail.user) return;
+    try {
+      const order = await window.ordersModule.getOrderById(orderId);
+      if (order) {
+        statusEl.textContent = STATUS[order.status] || order.status;
+        statusEl.classList.toggle('paid', order.status === 'paid' || order.status === 'delivered');
+      }
+    } catch (err) {
+      console.error(err);
+    }
+  });
+})();
+</script>
+</body>
+</html>

@@ -10,9 +10,10 @@
         "*.local"
       ],
       "source": "functions",
-      "runtime": "nodejs20",
+      "runtime": "nodejs22",
       "secrets": [
-        "MERCADOPAGO_ACCESS_TOKEN"
+        "MERCADOPAGO_ACCESS_TOKEN",
+        "MELHOR_ENVIO_TOKEN"
       ]
     }
   ],

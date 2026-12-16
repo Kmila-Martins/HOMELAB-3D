@@ -2,9 +2,12 @@
 // PRODUCTS ADMIN - CRUD de Produtos (Firestore)
 // Apenas usuarios com role='admin' podem acessar
 // ============================================
-
+(function () {
 const { db, storage, COLLECTIONS, generateId } = window.firebaseApp;
-const { isAdmin } = window.authModule;
+
+function toast(message) {
+  if (typeof window.showToast === 'function') window.showToast(message);
+}
 
 let productsUnsubscribe = null;
 let editingProductId = null;
@@ -46,7 +49,7 @@ async function addProduct(productData, imageFile) {
 
     const docRef = await db.collection(COLLECTIONS.PRODUCTS).add(newProduct);
 
-    showToast('Produto adicionado com sucesso!');
+    toast('Produto adicionado com sucesso!');
     return { success: true, id: docRef.id };
 
   } catch (error) {
@@ -69,7 +72,7 @@ async function updateProduct(productId, productData, imageFile) {
 
     await db.collection(COLLECTIONS.PRODUCTS).doc(productId).update(updateData);
 
-    showToast('Produto atualizado com sucesso!');
+    toast('Produto atualizado com sucesso!');
     return { success: true };
 
   } catch (error) {
@@ -86,7 +89,7 @@ async function deleteProduct(productId) {
 
   try {
     await db.collection(COLLECTIONS.PRODUCTS).doc(productId).delete();
-    showToast('Produto excluido!');
+    toast('Produto excluido!');
     return { success: true };
   } catch (error) {
     console.error('Erro ao excluir produto:', error);
@@ -130,7 +133,7 @@ async function addCategory(name, slug) {
       slug: slug,
       createdAt: firebase.firestore.FieldValue.serverTimestamp()
     });
-    showToast('Categoria adicionada!');
+    toast('Categoria adicionada!');
     return { success: true };
   } catch (error) {
     return { success: false, error: error.message };
@@ -232,7 +235,7 @@ function renderAdminProductList(products, containerId) {
 async function editProduct(productId) {
   const product = await getProductById(productId);
   if (!product) {
-    showToast('Produto nao encontrado');
+    toast('Produto nao encontrado');
     return;
   }
 
@@ -325,3 +328,4 @@ window.adminProducts = {
   resetProductForm,
   saveProduct
 };
+})();

@@ -245,7 +245,7 @@ body {
 <body>
  
 <header class="checkout-header">
-  <div class="logo" onclick="window.location.href='index.html'" style="cursor:pointer;">MIUSE HOME</div>
+  <div class="logo" onclick="window.location.href='index.html'" style="cursor:pointer;">HOMELAB 3D</div>
   <div class="checkout-steps">
     <div class="step active">
       <span class="step-number">1</span>
@@ -414,6 +414,7 @@ body {
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-storage-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-functions-compat.js"></script>
  
 <!-- Modulos -->
@@ -427,10 +428,26 @@ body {
 let selectedShipping = null;
 let selectedPayment = 'card';
 let cartItems = [];
- 
-document.addEventListener('DOMContentLoaded', () => {
+
+function showToast(message) {
+  const toast = document.createElement('div');
+  toast.style.cssText = 'position:fixed;bottom:24px;right:24px;background:#3A2E27;color:#FAF5EE;padding:14px 24px;border-radius:12px;font-size:14px;font-weight:500;z-index:2000;';
+  toast.textContent = message;
+  document.body.appendChild(toast);
+  setTimeout(() => toast.remove(), 3000);
+}
+
+function refreshCart() {
   cartItems = window.cartSync.getCartItems();
   renderSummary();
+}
+
+// O carrinho logado vem do Firestore de forma assincrona: aguarda e reage a atualizacoes
+window.addEventListener('cartUpdated', refreshCart);
+window.cartSync.ready.then(refreshCart);
+ 
+document.addEventListener('DOMContentLoaded', () => {
+  refreshCart();
  
   document.getElementById('customerCPF').addEventListener('input', (e) => {
     e.target.value = window.checkoutModule.formatCPF(e.target.value);
@@ -530,6 +547,11 @@ function selectPayment(el, method) {
 }
  
 async function processCheckout() {
+  if (!window.authModule.getCurrentUser()) {
+    alert('Entre na sua conta para finalizar a compra.');
+    window.location.href = 'index.html';
+    return;
+  }
   if (!validateForm()) return;
   if (!selectedShipping) { alert('Selecione uma opcao de frete.'); return; }
   if (cartItems.length === 0) { alert('Seu carrinho esta vazio.'); return; }
