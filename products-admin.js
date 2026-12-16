@@ -83,7 +83,16 @@ async function updateProduct(productId, productData, imageFile) {
 
 // ========== EXCLUIR PRODUTO ==========
 async function deleteProduct(productId) {
-  if (!confirm('Tem certeza que deseja excluir este produto?')) {
+  const confirmed = typeof window.uiConfirm === 'function'
+    ? await window.uiConfirm('Tem certeza que deseja excluir este produto? Esta acao nao pode ser desfeita.', {
+        title: 'Excluir produto',
+        type: 'warning',
+        confirmText: 'Excluir',
+        cancelText: 'Cancelar',
+        danger: true
+      })
+    : confirm('Tem certeza que deseja excluir este produto?');
+  if (!confirmed) {
     return { success: false, cancelled: true };
   }
 

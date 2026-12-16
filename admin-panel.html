@@ -442,10 +442,11 @@ body {
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-storage-compat.js"></script>
 
 <!-- Modulos -->
-<script src="firebase-config.js?v=3"></script>
-<script src="auth.js?v=3"></script>
-<script src="products-admin.js?v=3"></script>
-<script src="orders.js?v=3"></script>
+<script src="firebase-config.js?v=4"></script>
+<script src="ui-feedback.js?v=4"></script>
+<script src="auth.js?v=4"></script>
+<script src="products-admin.js?v=4"></script>
+<script src="orders.js?v=4"></script>
 
 <script>
 function showTab(tabName, el) {
@@ -526,7 +527,10 @@ async function handleProductSubmit(event) {
     showProductTab('list');
     loadProductList();
   } else {
-    alert('Erro: ' + result.error);
+    await uiAlert('Erro: ' + result.error, {
+      title: 'Não foi possível salvar o produto',
+      type: 'error'
+    });
   }
 }
 
@@ -558,9 +562,16 @@ function showToast(message) {
   setTimeout(() => toast.remove(), 3000);
 }
 
-function handleAdminAuth({ user, isAdmin }) {
+async function handleAdminAuth({ user, isAdmin }) {
   if (!user) { window.location.href = 'index.html'; return; }
-  if (!isAdmin) { alert('Acesso restrito a administradores.'); window.location.href = 'index.html'; return; }
+  if (!isAdmin) {
+    await uiAlert('Acesso restrito a administradores.', {
+      title: 'Acesso restrito',
+      type: 'error'
+    });
+    window.location.href = 'index.html';
+    return;
+  }
   document.getElementById('adminName').textContent = user.displayName || user.email;
   loadDashboard();
 }

@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 
@@ -263,10 +263,11 @@
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-storage-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-functions-compat.js"></script>
-<script src="firebase-config.js?v=3"></script>
-<script src="auth.js?v=3"></script>
-<script src="cart-sync.js?v=3"></script>
-<script src="script.js?v=3"></script>
+<script src="firebase-config.js?v=4"></script>
+<script src="ui-feedback.js?v=4"></script>
+<script src="auth.js?v=4"></script>
+<script src="cart-sync.js?v=4"></script>
+<script src="script.js?v=4"></script>
 <script>
   const authOpen = () => {
     const overlay = document.getElementById('authOverlay');
@@ -307,7 +308,8 @@
       const email = document.getElementById('loginEmail').value.trim();
       const password = document.getElementById('loginPassword').value;
       const result = await authModule.loginUser(email, password);
-      if (result.success) closeModal(); else alert(result.error);
+      if (result.success) closeModal();
+      else await uiAlert(result.error, { title: 'Não foi possível entrar', type: 'error' });
     };
 
     if (registerForm) registerForm.onsubmit = async (e) => {
@@ -316,18 +318,31 @@
       const phone = document.getElementById('regPhone').value.trim();
       const email = document.getElementById('regEmail').value.trim();
       const password = document.getElementById('regPassword').value;
-      if (password.length < 6) { alert('A senha deve ter pelo menos 6 caracteres.'); return; }
+      if (password.length < 6) {
+        await uiAlert('A senha deve ter pelo menos 6 caracteres.', { title: 'Senha muito curta', type: 'warning' });
+        return;
+      }
       const result = await authModule.registerUser(email, password, name, phone);
-      if (result.success) closeModal(); else alert(result.error);
+      if (result.success) closeModal();
+      else await uiAlert(result.error, { title: 'Não foi possível cadastrar', type: 'error' });
     };
 
     const forgot = document.getElementById('forgotPassword');
     if (forgot) forgot.onclick = async () => {
       const email = document.getElementById('loginEmail').value.trim();
-      if (!email) { alert('Digite seu email primeiro.'); return; }
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { alert('Digite um email valido.'); return; }
+      if (!email) {
+        await uiAlert('Digite seu email primeiro.', { title: 'Informe seu email', type: 'warning' });
+        return;
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        await uiAlert('Digite um email válido.', { title: 'Email inválido', type: 'warning' });
+        return;
+      }
       const result = await authModule.resetPassword(email);
-      alert(result.success ? 'Email de recuperacao enviado!' : result.error);
+      await uiAlert(
+        result.success ? 'Email de recuperação enviado!' : result.error,
+        { title: result.success ? 'Email enviado' : 'Não foi possível enviar', type: result.success ? 'success' : 'error' }
+      );
     };
 
     const google = document.getElementById('googleLogin');
@@ -335,14 +350,16 @@
       google.addEventListener('click', async () => {
         try {
           if (typeof window.authModule === 'undefined') {
-            alert('authModule não carregou. Abrindo Console (F12) para ver erro...');
-            throw new Error('window.authModule is undefined — auth.js pode ter falhado');
+            console.error('window.authModule is undefined — auth.js pode ter falhado');
+            await uiAlert('Não foi possível carregar o login. Atualize a página e tente novamente.', { title: 'Erro no login', type: 'error' });
+            return;
           }
           const result = await window.authModule.loginWithGoogle();
-          if (result.success) closeModal(); else alert('Erro no login Google: ' + result.error);
+          if (result.success) closeModal();
+          else await uiAlert('Erro no login Google: ' + result.error, { title: 'Não foi possível entrar', type: 'error' });
         } catch (err) {
           console.error('[auth-debug] detalhes do erro:', err);
-          alert('Erro no login Google: ' + err.message);
+          await uiAlert('Erro no login Google: ' + err.message, { title: 'Não foi possível entrar', type: 'error' });
         }
       });
     }

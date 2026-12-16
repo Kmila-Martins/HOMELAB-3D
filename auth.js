@@ -230,7 +230,15 @@ function updateUIForGuest() {
 }
 
 async function toggleUserMenu() {
-  if (confirm('Deseja sair da sua conta?')) {
+  const confirmed = typeof window.uiConfirm === 'function'
+    ? await window.uiConfirm('Deseja sair da sua conta?', {
+        title: 'Sair da conta',
+        type: 'question',
+        confirmText: 'Sair',
+        cancelText: 'Cancelar'
+      })
+    : confirm('Deseja sair da sua conta?');
+  if (confirmed) {
     await logoutUser();
   }
 }

@@ -418,11 +418,12 @@ body {
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-functions-compat.js"></script>
  
 <!-- Modulos -->
-<script src="firebase-config.js?v=3"></script>
-<script src="auth.js?v=3"></script>
-<script src="cart-sync.js?v=3"></script>
-<script src="checkout.js?v=3"></script>
-<script src="orders.js?v=3"></script>
+<script src="firebase-config.js?v=4"></script>
+<script src="ui-feedback.js?v=4"></script>
+<script src="auth.js?v=4"></script>
+<script src="cart-sync.js?v=4"></script>
+<script src="checkout.js?v=4"></script>
+<script src="orders.js?v=4"></script>
  
 <script>
 let selectedShipping = null;
@@ -548,13 +549,22 @@ function selectPayment(el, method) {
  
 async function processCheckout() {
   if (!window.authModule.getCurrentUser()) {
-    alert('Entre na sua conta para finalizar a compra.');
+    await uiAlert('Entre na sua conta para finalizar a compra.', { title: 'Faça login para continuar', type: 'warning' });
     window.location.href = 'index.html';
     return;
   }
-  if (!validateForm()) return;
-  if (!selectedShipping) { alert('Selecione uma opcao de frete.'); return; }
-  if (cartItems.length === 0) { alert('Seu carrinho esta vazio.'); return; }
+  if (!validateForm()) {
+    await uiAlert('Preencha todos os campos obrigatórios corretamente.', { title: 'Verifique os campos', type: 'warning' });
+    return;
+  }
+  if (!selectedShipping) {
+    await uiAlert('Selecione uma opção de frete.', { title: 'Escolha o frete', type: 'warning' });
+    return;
+  }
+  if (cartItems.length === 0) {
+    await uiAlert('Seu carrinho está vazio.', { title: 'Carrinho vazio', type: 'info' });
+    return;
+  }
  
   document.getElementById('loadingOverlay').classList.add('show');
  
@@ -577,19 +587,21 @@ async function processCheckout() {
   try {
     if (selectedPayment === 'card') {
       const result = await window.checkoutModule.createMercadoPagoCheckout(cartItems, selectedShipping, customerData);
-      if (!result.success) alert('Erro: ' + result.error);
+      if (!result.success) {
+        await uiAlert('Erro: ' + result.error, { title: 'Erro no pagamento', type: 'error' });
+      }
     } else if (selectedPayment === 'pix') {
       const result = await window.checkoutModule.createPixPayment(cartItems, selectedShipping, customerData);
       if (result.success) {
         showPixModal(result.pixCode, result.qrCode);
         await window.cartSync.clearCart();
       } else {
-        alert('Erro: ' + result.error);
+        await uiAlert('Erro: ' + result.error, { title: 'Erro no pagamento', type: 'error' });
       }
     }
   } catch (error) {
     console.error('Erro no checkout:', error);
-    alert('Ocorreu um erro. Tente novamente.');
+    await uiAlert('Ocorreu um erro. Tente novamente.', { title: 'Erro no pagamento', type: 'error' });
   } finally {
     document.getElementById('loadingOverlay').classList.remove('show');
   }
@@ -621,7 +633,6 @@ function validateForm() {
     valid = false;
   }
  
-  if (!valid) alert('Preencha todos os campos obrigatorios corretamente.');
   return valid;
 }
  
@@ -632,7 +643,9 @@ function showPixModal(code, qrCode) {
  
 function copyPixCode() {
   const code = document.getElementById('pixCode').textContent;
-  navigator.clipboard.writeText(code).then(() => alert('Codigo PIX copiado!'));
+  navigator.clipboard.writeText(code)
+    .then(() => uiAlert('Código PIX copiado!', { title: 'Código copiado', type: 'success' }))
+    .catch(() => uiAlert('Não foi possível copiar o código. Selecione e copie manualmente.', { title: 'Erro ao copiar', type: 'error' }));
 }
  
 document.getElementById('pixModal').addEventListener('click', (e) => {
