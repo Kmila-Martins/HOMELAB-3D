@@ -7,7 +7,7 @@
     apiKey: "AIzaSyDcTR2Js25y6s6Gt7DJEnokzbIG2A11g2o",
     authDomain: "homelab-3d.firebaseapp.com",
     projectId: "homelab-3d",
-    storageBucket: "homelab-3d.appspot.com",
+    storageBucket: "homelab-3d.firebasestorage.app",
     messagingSenderId: "931131380897",
     appId: "1:931131380897:web:48a3c78b9c37bbd4984ce0",
     measurementId: "G-QWWSNCS98B"

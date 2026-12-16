@@ -110,18 +110,22 @@
   }
 
   // ========== ADICIONAR AO CARRINHO ==========
-  async function addToCart(productId, name, price, image, quantity = 1) {
+  async function addToCart(productId, name, price, image, quantity = 1, weight = null) {
     const existingItem = cart.find(item => String(item.id) === String(productId));
 
     if (existingItem) {
       existingItem.quantity += quantity;
+      if (weight) existingItem.weight = parseFloat(weight) || existingItem.weight || 0.5;
     } else {
       cart.push({
         id: productId,
         name: name,
         price: parseFloat(price),
         image: image,
-        quantity: quantity
+        quantity: quantity,
+        weight: (weight !== null && weight !== undefined && weight !== '' && !isNaN(parseFloat(weight)))
+          ? parseFloat(weight)
+          : 0.5
       });
     }
 

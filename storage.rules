@@ -4,7 +4,6 @@ service firebase.storage {
 
     function isAdmin() {
       return request.auth != null
-        && firestore.exists(/databases/(default)/documents/usuarios/$(request.auth.uid))
         && firestore.get(/databases/(default)/documents/usuarios/$(request.auth.uid)).data.role == 'admin';
     }
 

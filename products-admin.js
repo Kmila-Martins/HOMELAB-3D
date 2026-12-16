@@ -44,7 +44,7 @@ async function addProduct(productData, imageFile) {
       imageUrl: imageUrl,
       createdAt: firebase.firestore.FieldValue.serverTimestamp(),
       updatedAt: firebase.firestore.FieldValue.serverTimestamp(),
-      active: true
+      active: productData.active !== false
     };
 
     const docRef = await db.collection(COLLECTIONS.PRODUCTS).add(newProduct);
@@ -254,11 +254,18 @@ async function editProduct(productId) {
     form.querySelector('[name="weight"]').value = product.weight || '';
     form.querySelector('[name="active"]').checked = product.active !== false;
 
-    // Preview da imagem
+    // Preview da imagem (limpa selecao anterior de arquivo)
+    const imageInput = document.getElementById('productImage');
+    if (imageInput) imageInput.value = '';
     const preview = document.getElementById('imagePreview');
-    if (preview && product.imageUrl) {
-      preview.src = product.imageUrl;
-      preview.style.display = 'block';
+    if (preview) {
+      if (product.imageUrl) {
+        preview.src = product.imageUrl;
+        preview.classList.add('show');
+      } else {
+        preview.src = '';
+        preview.classList.remove('show');
+      }
     }
 
     // Mudar titulo do form
@@ -269,7 +276,8 @@ async function editProduct(productId) {
     const cancelBtn = document.getElementById('cancelEdit');
     if (cancelBtn) cancelBtn.style.display = 'inline-block';
 
-    // Scroll para o form
+    // Abrir a aba do formulario e rolar ate ele
+    if (typeof window.showProductTab === 'function') window.showProductTab('form');
     form.scrollIntoView({ behavior: 'smooth' });
   }
 }
@@ -280,10 +288,12 @@ function resetProductForm() {
   const form = document.getElementById('productForm');
   if (form) {
     form.reset();
+    const imageInput = document.getElementById('productImage');
+    if (imageInput) imageInput.value = '';
     const preview = document.getElementById('imagePreview');
     if (preview) {
       preview.src = '';
-      preview.style.display = 'none';
+      preview.classList.remove('show');
     }
   }
   const formTitle = document.getElementById('formTitle');

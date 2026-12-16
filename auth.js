@@ -18,6 +18,10 @@ function escapeHtml(value) {
 let currentUser = null;
 let isAdmin = false;
 
+// Promessa resolvida quando o estado inicial de autenticacao termina
+let resolveAuthReady;
+const authReady = new Promise((resolve) => { resolveAuthReady = resolve; });
+
 // Listener de estado de autenticacao
 firebaseAuth.onAuthStateChanged(async (user) => {
   currentUser = user;
@@ -34,6 +38,7 @@ firebaseAuth.onAuthStateChanged(async (user) => {
   }
 
   window.dispatchEvent(new CustomEvent('authStateChanged', { detail: { user, isAdmin } }));
+  resolveAuthReady({ user, isAdmin });
 });
 
 // ========== CADASTRO ==========
@@ -246,6 +251,7 @@ function getAuthErrorMessage(code) {
 
 // Exportar funcoes
 window.authModule = {
+  authReady,
   registerUser,
   loginUser,
   logoutUser,
