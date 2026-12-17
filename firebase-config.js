@@ -21,7 +21,8 @@
   const db = firebase.firestore();
   const storage = firebase.storage ? firebase.storage() : null;
   // So estara definido nas paginas que incluirem o SDK firebase-functions-compat.js
-  const functionsInstance = firebase.functions ? firebase.functions() : null;
+  // As Cloud Functions estao publicadas em southamerica-east1 (ver functions/index.js)
+  const functionsInstance = firebase.functions ? firebase.app().functions('southamerica-east1') : null;
 
   const COLLECTIONS = {
     PRODUCTS: 'produtos',
